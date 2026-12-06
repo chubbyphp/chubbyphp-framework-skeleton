@@ -46,8 +46,9 @@ services:
       - ${PWD}/.home/.pi/agent:/home/php/.pi/agent
     extra_hosts:
       - "host.docker.internal:host-gateway"
+    # on the loopback interface only (every port): for development only, not reachable from the network
     ports:
-      - '9003:9003'
+      - '127.0.0.1:9003:9003'
   nginx:
     container_name: chubbyphp-framework-skeleton-nginx
     hostname: chubbyphp-framework-skeleton-nginx
@@ -59,7 +60,7 @@ services:
       PHP_FPM_SERVER_HOST: 'php'
       PHP_FPM_SERVER_PORT: '9000'
     ports:
-      - '443:443'
+      - '127.0.0.1:443:443'
     volumes:
       - ./docker/nginx:/etc/nginx/templates
       - ${PWD}/public:/app/public:ro
